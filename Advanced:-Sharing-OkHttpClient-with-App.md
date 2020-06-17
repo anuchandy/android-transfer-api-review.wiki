@@ -24,9 +24,10 @@ okhttp3.OkHtttpClient.Builder httpClientBuilder = httpClient.newBuilder();
 ```java
 // Also override the connection and read timeout for Azure.
 //
-ServiceClient.Builder serviceClientBuilder = new ServiceClient.Builder(httpClientBuilder)
-    .setConnectionTimeout(30, TimeUnit.SECONDS)
-    .setReadTimeout(60, TimeUnit.SECONDS);
+ServiceClient.Builder serviceClientBuilder 
+    = new ServiceClient.Builder(httpClientBuilder)
+        .setConnectionTimeout(30, TimeUnit.SECONDS)
+        .setReadTimeout(60, TimeUnit.SECONDS);
 
 ```
 
