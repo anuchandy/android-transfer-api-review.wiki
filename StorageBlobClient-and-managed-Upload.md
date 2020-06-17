@@ -108,7 +108,8 @@ void onChanged(TransferInfo transferInfo) {
             break;
 
         case TransferInfo.State.FAILED:
-            Log.i(TAG, "Upload failed.");
+            final String errMsg = transferInfo.getErrorMessage();
+            Log.e(TAG, "Upload failed. " + errMsg);
             break;
     }
 }
