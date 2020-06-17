@@ -23,7 +23,8 @@ StorageBlobClient client1 = new StorageBlobClient.Builder("contoso.chatapp")
 
 app.Config appConfig = // app gets it's configurations
 SasTokenCredential credentials = new SasTokenCredential(appConfig.sasToken);
-SasTokenCredentialInterceptor credentialsInterceptor = new SasTokenCredentialInterceptor(credentials);
+SasTokenCredentialInterceptor credentialsInterceptor 
+    = new SasTokenCredentialInterceptor(credentials);
 
 // client2 inherits settings from client1
 // Both share resources (connection pool, dispatcher, etc..)
