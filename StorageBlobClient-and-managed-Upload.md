@@ -17,7 +17,7 @@ StorageBlobClient client1 = new StorageBlobClient.Builder("contoso.chatapp")
 <br/>
 <br/>
 
-### Obtain a customized client in the "VideoUploadActivity" of the chat-app.
+### Obtain a customized client in chat-app's "VideoUploadActivity".
 
 ```java
 
