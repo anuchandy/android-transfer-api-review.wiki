@@ -1,6 +1,6 @@
 ### Usage
 
 * Storage Client creation
-  * [[Simple StorageBlobClient]]
+  * [[Building StorageBlobClient]]
   * [[StorageBlobClient and managed Upload]]
   * [[Sharing resources across App and StorageBlobClient]]
