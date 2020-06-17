@@ -2,5 +2,5 @@
 
 * Storage Client creation
   * [[Simple StorageBlobClient]]
-  * [[Sharing settings and resources across StorageBlobClients]]
+  * [[StorageBlobClient and managed Upload]]
   * [[Sharing resources across App and StorageBlobClient]]
