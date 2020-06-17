@@ -1,7 +1,7 @@
 
 <br/>
 
-### Chat-app creates a client with common settings.
+### Chat-app creates a client with common settings in "MainApplication".
 
 
 ```java
