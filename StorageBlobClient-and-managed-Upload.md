@@ -88,7 +88,8 @@ void onChanged(TransferInfo transferInfo) {
         case TransferInfo.State.RECEIVED_PROGRESS:
             TransferInfo.Progress progress = transferInfo.getProgress();
             Log.i(TAG, 
-                progress.getBytesTransferred() + "/" + progress.getTotalBytes()); // e.g. 25000/28000
+                progress.getBytesTransferred() + "/" + progress.getTotalBytes());
+                // e.g. 25000/28000
             break;
 
         case TransferInfo.State.SYSTEM_PAUSED:
