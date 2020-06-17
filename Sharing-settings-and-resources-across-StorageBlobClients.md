@@ -38,6 +38,8 @@ StorageBlobClient client2 = client1.newBuilder("contoso.chatapp.pictures")
 
 ###  Upload operation from chat-app's "VideoUploadActivity".
 
+<br/>
+
 #### Upload a video content.
 
 ```java
@@ -48,6 +50,8 @@ LiveData<TransferInfo> uploadLiveData
     = client2.upload(getApplicationContext(), containerName, blobName, contentUri);
 
 ```
+
+<br/>
 
 #### Observe the upload transfer.
 
@@ -64,4 +68,46 @@ uploadLiveData.observe(owner, new androidx.lifecycle.Observer<TransferInfo>() {
        // 
     }
 });
+```
+
+<br/>
+
+#### Double-click TransferInfo.
+
+```java
+@Override
+void onChanged(TransferInfo transferInfo) {
+    @TransferInfo.State int state = transferInfo.getState();
+
+    switch (state) {
+        case TransferInfo.State.STARTED:
+            Log.i(TAG, "Upload started, upload_id:" + transferInfo.getId());
+            break;
+
+        case TransferInfo.State.RECEIVED_PROGRESS:
+            TransferInfo.Progress progress = transferInfo.getProgress();
+            Log.i(TAG, progress.getBytesTransferred() + "/" + progress.getTotalBytes()); // e.g. 25000/28000
+            break;
+
+        case TransferInfo.State.SYSTEM_PAUSED:
+            Log.i(TAG, "Upload paused, constraints no longer satisifed .e.g. no-network.");
+            break;
+
+        case TransferInfo.State.USER_PAUSED:
+            Log.i(TAG, "Upload paused, user invoked pause API");
+            break;
+
+        case TransferInfo.State.RESUMED:
+            Log.i(TAG, "Upload is resuming.");
+            break;
+
+        case TransferInfo.State.COMPLETED:
+            Log.i(TAG, "Upload completed.");
+            break;
+
+        case TransferInfo.State.FAILED:
+            Log.i(TAG, "Upload failed.");
+            break;
+    }
+}
 ```
