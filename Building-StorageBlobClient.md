@@ -1,6 +1,6 @@
 ```java
-final String blobUrl = "https://anustorageandroid2.blob.core.windows.net";
 final String clientRestorationId = "contoso.chatapp";
+final String blobUrl = "https://anustorageandroid2.blob.core.windows.net";
 
 StorageBlobClient client = new StorageBlobClient.Builder(clientRestorationId)
     .setBlobServiceUrl(blobUrl)                  // required
